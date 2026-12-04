@@ -19,7 +19,7 @@ ref: about
   <p>You can read my <a href="/cv/">CV</a> to explore the professional side of me.</p>
   <p>You can read my <a href="/blog/">blog</a> to engage with my thoughts on philosophy and science.</p>
   <p>You can browse my <a href="/media/">media</a> to read my articles and op-eds in the press.</p>
-  <p>Finally, you can find a small selection of my own independent <a href="/projects/">projects</a>.</p>
+  <p>Finally, you can find a small selection of my own independent <a href="/projects/">projects</a> and orchestrated <a href="/ai-projects/">AI projects</a>.</p>
 </div>
 
 <section class="about-prelude">

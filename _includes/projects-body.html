@@ -1,10 +1,24 @@
 {%- comment -%}
-Shared Projects grid, rendered by projects.md (/projects/) and da/projects.md (/da/projects/).
+Shared Projects grid, rendered by two sections, each in both languages:
+
+  Projects     projects.md, da/projects.md        (included with no parameters)
+  AI Projects  ai-projects.md, da/ai-projects.md  (included with kind="ai")
+
+Both draw on the one `projects` collection. A write-up that was (near) fully made by
+AI carries `ai: true` in its front matter and appears under AI Projects; everything
+else appears under Projects. A flag rather than a second collection keeps every
+project at /projects/:name/, so moving one between sections never breaks a link.
 
 Project write-ups are single-language by design (same rule as blog posts), so both
-versions list all five and mark each with a language badge — see _includes/lang-badge.html.
+language versions list every project in their section and mark each with a language
+badge — see _includes/lang-badge.html.
 {%- endcomment -%}
 {%- assign cur_lang = page.lang | default: site.lang | default: "en" -%}
+{%- if include.kind == "ai" -%}
+  {%- assign section_projects = site.projects | where: "ai", true -%}
+{%- else -%}
+  {%- assign section_projects = site.projects | where_exp: "p", "p.ai != true" -%}
+{%- endif -%}
 <style>
 .projects-container {
   margin-top: 20px;
@@ -110,7 +124,7 @@ versions list all five and mark each with a language badge — see _includes/lan
   <header><h1>{{ page.title }}</h1></header>
 
   <div class="projects-grid">
-    {% for project in site.projects %}
+    {% for project in section_projects %}
       <a href="{{ project.url }}" class="project-card">
         <div class="project-image-container">
           <img src="{{ project.image }}" alt="{{ project.title }}" class="project-image">

@@ -19,7 +19,7 @@ ref: about
   <p>Du kan læse mit <a href="/da/cv/">CV</a> for at udforske den professionelle side af mig.</p>
   <p>Du kan læse min <a href="/da/blog/">blog</a> for at dykke ned i mine tanker om filosofi og videnskab.</p>
   <p>Du kan besøge <a href="/da/media/">Medier</a> for at læse mine artikler og debatindlæg i pressen.</p>
-  <p>Endelig kan du finde et lille udvalg af mine egne uafhængige <a href="/da/projects/">projekter</a>.</p>
+  <p>Endelig kan du finde et lille udvalg af mine egne uafhængige <a href="/da/projects/">projekter</a> eller mine orkestrerede <a href="/da/ai-projects/">AI-projekter</a>.</p>
 </div>
 
 <section class="about-prelude">
