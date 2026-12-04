@@ -1,6 +1,6 @@
 ---
 layout: default
-title: AI-projekter
+title: AI Projekter
 permalink: /da/ai-projects/
 lang: da
 ref: ai-projects
