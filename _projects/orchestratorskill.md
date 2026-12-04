@@ -8,7 +8,7 @@ lang: en
 ai: true
 ---
 
-AI models are exceptional at coding and building software. They are also not that bad at conceptualizing. 
+Todays frontier AI models are exceptional at coding and building software. They are also not that bad at conceptualizing. 
 
 But using these models, as a human, is not without cost. Perhaps we are not exercising our brain as we should. We let the AI do the thinking. And once they have reasoned how to best answer our question, we are typically flooded with fancy solutions and massive information that we either can't understand fully or don't want to passively absorb.
 
