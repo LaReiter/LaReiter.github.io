@@ -2,7 +2,7 @@
 layout: post
 title: "Agent Skill: Orchestrator"
 image: "/assets/projects/orchestrator-thumbnail.png"
-excerpt: My own Claude (Agent) Skill that allows for structured planning and building 
+excerpt: My own Claude (Agent) Skill that allows for structured planning and building. 
 date: 2026-12-04
 lang: en
 ai: true
