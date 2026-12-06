@@ -9,6 +9,25 @@ lang: en
 ai: true
 ---
 
+<iframe id="wolf-trail-frame" src="/assets/projects/wolf-trail.html" title="Wolf Trail to Jutland, interactive map" style="width:100%; height:1400px; border:1px solid rgba(56,189,248,0.12); border-radius:10px; display:block;"></iframe>
+<p style="font-size:0.85em; text-align:right;"><a href="/assets/projects/wolf-trail.html" target="_blank">Open full screen ↗</a></p>
+<script>
+  (function () {
+    var f = document.getElementById('wolf-trail-frame');
+    function fit() {
+      try {
+        var b = f.contentDocument && f.contentDocument.body;
+        if (b) f.style.height = Math.ceil(b.getBoundingClientRect().height) + 2 + 'px';
+      } catch (e) {}
+    }
+    f.addEventListener('load', function () {
+      fit();
+      try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {}
+    });
+  })();
+</script>
+
+
 Animals around the world are adapting to changing environments. For some, that means moving into new and better habitats.
 
 In 2012, a wolf was seen in Denmark for the first time in almost 200 years.
@@ -36,22 +55,3 @@ Between these points, it moves at a steady pace. In reality, wolves spread in ju
 When turning on uncertainty, a blur shows how far ahead or behind the front could have been, based on how precisely each arrival is dated.
 
 From the map, it appears that wolves multiplied many times over, while red deer and temperature changed far less.
-
-
-<iframe id="wolf-trail-frame" src="/assets/projects/wolf-trail.html" title="Wolf Trail to Jutland, interactive map" style="width:100%; height:1400px; border:1px solid rgba(56,189,248,0.12); border-radius:10px; display:block;"></iframe>
-<p style="font-size:0.85em; text-align:right;"><a href="/assets/projects/wolf-trail.html" target="_blank">Open full screen ↗</a></p>
-<script>
-  (function () {
-    var f = document.getElementById('wolf-trail-frame');
-    function fit() {
-      try {
-        var b = f.contentDocument && f.contentDocument.body;
-        if (b) f.style.height = Math.ceil(b.getBoundingClientRect().height) + 2 + 'px';
-      } catch (e) {}
-    }
-    f.addEventListener('load', function () {
-      fit();
-      try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {}
-    });
-  })();
-</script>
