@@ -1,5 +1,5 @@
 ---
-title: "AI Trickster - The job of tommorow?"
+title: "AI Trickster - the job of tommorow?"
 mathjax: true
 layout: post
 categories: media
