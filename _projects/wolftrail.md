@@ -3,7 +3,7 @@ layout: post
 title: "Wolf Trail to Jutland"
 image: "/assets/projects/wolftrail-thumbnail.png"
 image_alt: "Map of the wolf's route from north-east Poland through Germany to Jutland"
-excerpt: "An interactive map of how wolves spread from Poland to Denmark."
+excerpt: An interactive map of how wolves spread from Poland to Denmark. ⚠️ Warning: This tool should not be used without careful review and independent validation by the user.
 date: 2026-12-06
 lang: en
 ai: true
