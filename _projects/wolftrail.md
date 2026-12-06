@@ -3,7 +3,7 @@ layout: post
 title: "Wolf Trail to Jutland"
 image: "/assets/projects/wolftrail-thumbnail.png"
 image_alt: "Map of the wolf's route from north-east Poland through Germany to Jutland"
-excerpt: "An interactive map of how wolves spread from Poland to Denmark. ⚠️ Warning: This tool should not be used without careful review and independent validation by the user."
+excerpt: "An interactive map of how wolves spread from Poland to Denmark."
 date: 2026-12-06
 lang: en
 ai: true
@@ -55,3 +55,5 @@ Between these points, it moves at a steady pace. In reality, wolves spread in ju
 When turning on uncertainty, a blur shows how far ahead or behind the front could have been, based on how precisely each arrival is dated.
 
 From the map, it appears that wolves multiplied many times over, while red deer and temperature changed far less.
+
+**Disclaimer:** Sources were found and read by an AI (Claude) and subsequently validated by me. Still, I would discourage using this tool as a primary source of evidence, and all numbers should at least be carefully reviewed and validated by the user before use.
