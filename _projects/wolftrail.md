@@ -3,7 +3,7 @@ layout: post
 title: "Wolf Trail to Jutland"
 image: "/assets/projects/wolftrail-thumbnail.png"
 image_alt: "Map of the wolf's route from north-east Poland through Germany to Jutland"
-excerpt: "An interactive map of the annual movement of from north-east Poland through Germany to Jutland."
+excerpt: "An interactive map of how wolves spread from Poland to Denmark."
 date: 2026-12-06
 lang: en
 ai: true
@@ -29,7 +29,7 @@ Above each country, small arrows show whether wolves, red deer and temperature r
 
 Below the map, charts show how each of them changed over time.
 
-The wolf marker is not one animal, but marks the front of the migrating population (i.e. first year a wolf is documented).
+The wolf marker is not one animal, but marks the front of the spreading population (i.e. first year a wolf is documented).
 
 Between these points, it moves at a steady pace. In reality, wolves spread in jumps, and single wolves can run far ahead, like the one that reached Thy in 2012.
 
