@@ -21,8 +21,8 @@
   --up: #3EDC86;
   --down: #FF6A5C;
   --flat: #5E6A7A;
-  --i-wolf: #7DB4E6;
-  --i-deer: #C4916D;
+  --i-wolf: #F3B043;
+  --i-deer: #7DB4E6;
   --i-temp: #F37F68;
   --on-badge: #07090F;
   --font-display: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -71,7 +71,7 @@ header p { margin: 4px 0 0; color: var(--muted); }
 .grat { fill: none; stroke: var(--land-edge); stroke-opacity: 0.25; stroke-width: 0.5; }
 .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 0.6; stroke-linejoin: round; }
 .land.focus { fill: var(--land-focus); stroke-width: 1; }
-.route-ghost { fill: none; stroke: var(--amber); stroke-opacity: 0.4; stroke-width: 2; stroke-dasharray: 1 6; stroke-linecap: round; }
+.route-ghost { fill: none; stroke: var(--amber); stroke-opacity: 0.75; stroke-width: 4.5; stroke-dasharray: 0.5 10; stroke-linecap: round; }
 .route-done { fill: none; stroke: var(--amber); stroke-width: 3; stroke-linecap: round; stroke-opacity: 0.85; }
 .wp { fill: var(--card); stroke: var(--amber); stroke-width: 2; }
 .wp.reached { fill: var(--amber); }
@@ -152,8 +152,8 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 .chart .zero { stroke: var(--muted); stroke-width: 1; stroke-opacity: .5; }
 .chart .axis { font-size: 15px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .chart .band { fill: var(--c); fill-opacity: .18; }
-.chart .ln { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.chart .gap { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-dasharray: 3 4; stroke-opacity: .7; }
+.chart .ln { fill: none; stroke: var(--c); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .gap { fill: none; stroke: var(--c); stroke-width: 2.8; stroke-dasharray: 3 4; stroke-opacity: .7; }
 .chart .pt { fill: var(--c); }
 .chart .whisk { stroke: var(--c); stroke-width: 6; stroke-opacity: .28; stroke-linecap: round; }
 .chart .now { stroke: var(--amber); stroke-width: 1.5; }
@@ -477,7 +477,7 @@ function drawChart(it, c, t) {
     if (b[0] - a[0] > 1) gaps += seg; else solid += seg;
   }
   h += `<path class="ln" d="${solid}"/><path class="gap" d="${gaps}"/>`;
-  if (pts.length <= 12) for (const p of pts) if (p[1] > 0 || it.kind === 'temp') h += `<circle class="pt" cx="${cx(p[0]).toFixed(1)}" cy="${cy(p[1]).toFixed(1)}" r="2.6"/>`;
+  if (pts.length <= 12) for (const p of pts) if (p[1] > 0 || it.kind === 'temp') h += `<circle class="pt" cx="${cx(p[0]).toFixed(1)}" cy="${cy(p[1]).toFixed(1)}" r="3.8"/>`;
   if (!pts.length) h += `<text class="none" x="${CW / 2}" y="${CH / 2}" text-anchor="middle">No data</text>`;
   const y = Math.floor(t);
   h += `<line class="now" x1="${cx(t).toFixed(1)}" x2="${cx(t).toFixed(1)}" y1="${PT}" y2="${CH - PB}"/>`;
