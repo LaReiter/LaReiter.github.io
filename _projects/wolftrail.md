@@ -9,7 +9,7 @@ lang: en
 ai: true
 ---
 
-<iframe id="wolf-trail-frame" src="/assets/projects/wolf-trail.html" title="Wolf Trail to Jutland, interactive map" style="width:100%; height:1400px; border:1px solid rgba(56,189,248,0.12); border-radius:10px; display:block;"></iframe>
+<iframe id="wolf-trail-frame" src="/assets/projects/wolf-trail-v2.html" title="Wolf Trail to Jutland, interactive map" style="width:100%; height:1400px; border:1px solid rgba(56,189,248,0.12); border-radius:10px; display:block;"></iframe>
 <p style="font-size:0.85em; text-align:right;"><a href="/assets/projects/wolf-trail-v2.html" target="_blank">Open full screen ↗</a></p>
 <script>
   (function () {
