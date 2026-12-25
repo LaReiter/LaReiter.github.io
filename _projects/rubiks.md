@@ -23,7 +23,7 @@ Since the birth of ChatGPT in November 2022, the capabilities of AI models (at l
   <img src="/assets/projects/solver-gif.gif" alt="Animation of the Rubiks Cube solver in use">
 </figure>
 
-We have seen agents do both impressive and eerie things. In late 2026 alone, famous millenial problems have been supposedly solved by these AI models, including the Navier Stokes existence and smoothness problem, and the Riemann Hypothesis. 
+We have seen agents do both impressive and eerie things. In late 2026 alone, famous millenium problems have been supposedly solved by these AI models, including the Navier Stokes existence and smoothness problem, and the Riemann Hypothesis. 
 
 By the time of writing (december 2026), Anthropic launched two new models (Opus 5.6 and Sonnet 5.6). As always, I wanted to test their capabilities. One my projects was this Rubiks Cube Solver. Given an unsolved Rubik's cube, can we create a tool, that guides step-by-step towards a solution. And can we make it user friendly.
 
