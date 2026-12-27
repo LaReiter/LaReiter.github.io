@@ -25,6 +25,6 @@ I believe we should practice focusing our attention on fewer projects. Those we 
 
 This is my ambition for 2027.
 
-This project, called FoldIt, is one of those projects that I dedicated my time to (even if it only took only a few hours to finalize). It was not a complex project, but one I enjoyed.
+This project, called FoldIt, is one of those projects that I dedicated my time to (even if it only took a few hours to finalize). It was not one my complex projects, but one I enjoyed building.
 
 You can find the project <a href="https://github.com/LaReiter/FoldIt" target="_blank">on my Github</a>.
