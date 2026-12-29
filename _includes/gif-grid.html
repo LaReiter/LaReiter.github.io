@@ -8,16 +8,19 @@ Usage, with the list in the page's front matter:
   games:
     - title: "Minotaur Maze"
       url: "https://..."        (optional; without it the cell only plays)
+    - title: "Sørøverhavet"
+      file: "Soroeverhavet"     (optional; for files not named exactly like the title)
   {% include gif-grid.html items=page.games cols=2 %}
 
 `cols` is the number of columns; rows are added as the list grows. Narrow screens
 always get a single column. A paragraph marked {: .gif-grid-hint} on the same page gets
 the highlighted box used for instructions above the grid.
 
-Files are found by title, so each entry needs two in assets/projects/:
+Files are found by `file`, or by title if there is none, and upper and lower case must
+match. Each entry needs two in assets/projects/:
   Minotaur Maze.gif   the animation
   Minotaur Maze.png   its first frame
-The still is a separate file because the GIFs are 8-10 MB each: this way none of them
+The still is a separate file because the GIFs are 5-10 MB each: this way none of them
 is downloaded until someone plays it. To make one, from the repository root:
   py -c "from PIL import Image; Image.open('assets/projects/NAME.gif').save('assets/projects/NAME.png')"
 {%- endcomment -%}
@@ -39,7 +42,13 @@ is downloaded until someone plays it. To make one, from the repository root:
   font-weight: 500;
   text-align: center;
 }
-.gg-item { display: block; color: #f1f5f9; }
+/* Bottom-aligned, so images in a row stay level when only one title wraps. */
+.gg-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #f1f5f9;
+}
 .gg-item:focus-visible { outline: none; }
 .gg-item:focus-visible .gg-frame { outline: 2px solid #38bdf8; outline-offset: 2px; }
 .gg-title {
@@ -85,7 +94,8 @@ is downloaded until someone plays it. To make one, from the repository root:
 
 <div class="gif-grid" style="--cols: {{ gg_cols }};">
   {%- for gg_item in include.items %}
-  {%- assign gg_path = "/assets/projects/" | append: gg_item.title | uri_escape %}
+  {%- assign gg_file = gg_item.file | default: gg_item.title %}
+  {%- assign gg_path = "/assets/projects/" | append: gg_file | uri_escape %}
   <a class="gg-item" data-gif="{{ gg_path }}.gif"{% if gg_item.url %} href="{{ gg_item.url | escape }}" target="_blank" rel="noopener"{% endif %}>
     <span class="gg-title">{{ gg_item.title | escape }}</span>
     <span class="gg-frame"><img src="{{ gg_path }}.png" alt=""></span>

@@ -12,6 +12,12 @@ games:
     url: "https://claude.ai/artifact/FrVczca3eMLcnA5nCARVYR"
   - title: "Snakemania"
     url: "https://claude.ai/artifact/FDf9sqEWZuZpgu6MXMHD4Y"
+  - title: "Earth, Fire and other elements"
+    file: "Earth-fire-and-other-elements"
+    url: "https://claude.ai/artifact/22afBM4GB1AwZo1rvjZhJj"
+  - title: "Sørøverhavet"
+    file: "Soroeverhavet"
+    url: "https://claude.ai/artifact/G22Mf9oauWDDW7CwNGVRZS"
 ---
 
 I always enjoyed conceptualizing games. Building them (using Unity, PyGame) always proved harder and the main reason many ideas never materialized. Now, I can orchestrate my mental design and vision, and let Claude handle the implementation.
