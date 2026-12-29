@@ -14,9 +14,9 @@ games:
     url: "https://claude.ai/artifact/FDf9sqEWZuZpgu6MXMHD4Y"
 ---
 
-I always enjoyed conceptualizing games. Building them (using Unity, PyGame) always proved harder and the main reason many ideas never materialized. Now, I can orchestrate my design and vision, and let Claude handle the implementation.
+I always enjoyed conceptualizing games. Building them (using Unity, PyGame) always proved harder and the main reason many ideas never materialized. Now, I can orchestrate my mental design and vision, and let Claude handle the implementation.
 
-The games below are vibe coded using Projects in Claude. The theme, general design and gameplay, are my own ideas. Several personalized agents (e.g. lead QA, UX designer) build the game.
+The games below are vibe coded using Projects in Claude. The theme, general design and gameplay, are my own ideas. Several personalized Claude agents (e.g. lead QA, UX designer) build the game.
 
 Hover the mouse over each game or click the title or the image to play.
 {: .gif-grid-hint}
