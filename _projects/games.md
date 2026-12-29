@@ -18,7 +18,7 @@ I always enjoyed conceptualizing games. Building them (using Unity, PyGame) alwa
 
 The games below are vibe coded using Projects in Claude. The theme, general design and gameplay, are my own ideas. Several personalized agents (e.g. lead QA, UX designer) build the game.
 
-Hover the mouse over each game below for a teaser. Click the title or the image to play the game.
+Hover the mouse over each game or click the title or the image to play.
 {: .gif-grid-hint}
 
 {% include gif-grid.html items=page.games cols=2 %}
