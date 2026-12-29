@@ -3,7 +3,7 @@ layout: post
 title: "Rubiks Cube Solver"
 image: "/assets/projects/rubiks-thumbnail.png"
 image_alt: "Images and description of a software tool for solving the Rubiks cube."
-excerpt: "Given a two photos of your Rubiks Cube, this tool provides a step-by-step solution guide."
+excerpt: "Given two photos of your Rubiks Cube, this tool provides a step-by-step solution guide."
 date: 2026-12-25
 lang: en
 ai: true
