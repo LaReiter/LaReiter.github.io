@@ -1,0 +1,158 @@
+{%- comment -%}
+A grid of GIFs, each under a centred title. At rest a cell shows a still of the GIF's
+first frame; it plays while the mouse is over it, and starts from the beginning each
+time. On touch a tap starts and stops it, and on a keyboard Enter or Space does.
+
+Usage, with the list in the page's front matter:
+  games:
+    - title: "Minotaur Maze"
+  {% include gif-grid.html items=page.games cols=2 %}
+
+`cols` is the number of columns; rows are added as the list grows. Narrow screens
+always get a single column.
+
+Files are found by title, so each entry needs two in assets/projects/:
+  Minotaur Maze.gif   the animation
+  Minotaur Maze.png   its first frame
+The still is a separate file because the GIFs are 8-10 MB each: this way none of them
+is downloaded until someone plays it. To make one, from the repository root:
+  py -c "from PIL import Image; Image.open('assets/projects/NAME.gif').save('assets/projects/NAME.png')"
+{%- endcomment -%}
+{%- assign gg_cols = include.cols | default: 2 -%}
+<style>
+.gif-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 24px;
+  margin: 1.5em 0;
+}
+.gif-grid figure { margin: 0; }
+.gif-grid figcaption {
+  margin-bottom: .5em;
+  color: #f1f5f9;
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Every frame has the same shape, so titles and rows line up whatever the
+   proportions of the GIF inside. */
+.gg-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.12);
+  border-radius: 10px;
+  background: rgba(7, 9, 15, 0.9);
+  cursor: pointer;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.gg-frame.is-playing {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 8px 32px rgba(56, 189, 248, 0.12);
+}
+.gg-frame:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+.gg-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+@media (max-width: 32em) {
+  .gif-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="gif-grid" style="--cols: {{ gg_cols }};">
+  {%- for gg_item in include.items %}
+  {%- assign gg_path = "/assets/projects/" | append: gg_item.title | uri_escape %}
+  <figure>
+    <figcaption>{{ gg_item.title | escape }}</figcaption>
+    <button type="button" class="gg-frame" data-gif="{{ gg_path }}.gif" aria-label="{{ gg_item.title | escape }}" aria-pressed="false">
+      <img src="{{ gg_path }}.png" alt="">
+    </button>
+  </figure>
+  {%- endfor %}
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.gif-grid:not([data-gg-ready])').forEach(function (grid) {
+    grid.setAttribute('data-gg-ready', '');
+    var playing = null;
+    var hovered = null;
+
+    // A browser keeps one clock per image URL, so showing the same URL again resumes
+    // the GIF midway. The first play uses the file itself, which can start before it
+    // has fully arrived; later plays use a copy in memory under a new URL each time,
+    // which starts from the first frame and downloads nothing.
+    function load(gif, frame) {
+      if (frame.ggBlob) {
+        var url = URL.createObjectURL(frame.ggBlob);
+        gif.onload = gif.onerror = function () { URL.revokeObjectURL(url); };
+        gif.src = url;
+        return;
+      }
+      gif.onload = function () {
+        fetch(frame.dataset.gif, { cache: 'force-cache' })
+          .then(function (r) { return r.ok ? r.blob() : null; })
+          .then(function (blob) { frame.ggBlob = blob; })
+          .catch(function () {});
+      };
+      gif.src = frame.dataset.gif;
+    }
+
+    // The GIF is laid over the still rather than replacing it, so the frame never
+    // goes blank while the GIF loads.
+    function stop() {
+      if (!playing) return;
+      playing.removeChild(playing.lastElementChild);
+      playing.classList.remove('is-playing');
+      playing.setAttribute('aria-pressed', 'false');
+      playing = null;
+    }
+
+    function play(frame) {
+      if (playing === frame) return;
+      stop();
+      var gif = document.createElement('img');
+      gif.alt = '';
+      load(gif, frame);
+      frame.appendChild(gif);
+      frame.classList.add('is-playing');
+      frame.setAttribute('aria-pressed', 'true');
+      playing = frame;
+    }
+
+    grid.querySelectorAll('.gg-frame').forEach(function (frame) {
+      frame.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        hovered = frame;
+        play(frame);
+      });
+      frame.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        hovered = null;
+        stop();
+      });
+      // Touch and keyboard. With a mouse, hovering alone decides, so a click on a
+      // playing GIF must not stop it.
+      frame.addEventListener('click', function () {
+        if (hovered === frame) return;
+        if (playing === frame) stop();
+        else play(frame);
+      });
+    });
+  });
+})();
+</script>
